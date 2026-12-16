@@ -77,18 +77,18 @@ export const EssPortalView: React.FC = () => {
               </span>
             </div>
             <p className="text-xs text-slate-500 font-medium">
-              {employee?.designation || 'Lead Engineer'} · {employee?.department?.name || 'Technology Dept'}
+              {employee?.designation || 'Not set'} · {employee?.department?.name || 'Not set'}
             </p>
             <p className="text-xs font-mono text-slate-400 mt-0.5">
-              Code: {employee?.employee_code || 'EMP-1001'} · Joined {employee?.joining_date || '2021-03-01'}
+              Code: {employee?.employee_code || 'Not set'} · Joined {employee?.joining_date || 'Not set'}
             </p>
           </div>
         </div>
 
         <div className="bg-orange-50/60 border border-orange-200/80 p-4 rounded-xl text-xs space-y-1 w-full md:w-auto">
           <p className="font-semibold text-orange-900">Direct Salary NUBAN Account</p>
-          <p className="text-slate-700 font-mono font-bold">{employee?.bank_name || 'Access Bank Plc'} · {employee?.bank_account_number || '0123456789'}</p>
-          <p className="text-[11px] text-slate-500">BVN / TIN Verified: {employee?.tax_bvn_number || '22334455667'}</p>
+          <p className="text-slate-700 font-mono font-bold">{employee?.bank_name || 'Not set'} · {employee?.bank_account_number || 'Not set'}</p>
+          <p className="text-[11px] text-slate-500">BVN / TIN Verified: {employee?.tax_bvn_number || 'Not set'}</p>
         </div>
       </div>
 

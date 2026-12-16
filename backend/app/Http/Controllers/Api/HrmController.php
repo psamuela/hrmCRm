@@ -16,6 +16,8 @@ use App\Models\ExpenseClaim;
 use App\Models\DisciplinaryCase;
 use App\Models\Training;
 use App\Models\AuditLog;
+use App\Models\Company;
+use App\Services\NigerianPayroll;
 use Illuminate\Http\Request;
 use Carbon\Carbon;
 
@@ -70,6 +72,7 @@ class HrmController extends Controller
             'employment_type' => 'required|string',
             'joining_date' => 'required|date',
             'basic_salary' => 'required|numeric|min:0',
+            'annual_rent' => 'nullable|numeric|min:0',
             'bank_name' => 'nullable|string',
             'bank_account_number' => 'nullable|string',
             'tax_bvn_number' => 'nullable|string',
@@ -80,6 +83,7 @@ class HrmController extends Controller
         $employeeCode = 'EMP-' . (1000 + Employee::where('company_id', $companyId)->count() + 1);
 
         $employee = Employee::create(array_merge($validated, [
+            'annual_rent' => $validated['annual_rent'] ?? 0,
             'company_id' => $companyId,
             'employee_code' => $employeeCode,
             'employment_status' => 'active',
@@ -110,7 +114,7 @@ class HrmController extends Controller
 
         $employee->update($request->only([
             'first_name', 'last_name', 'phone', 'designation', 'department_id',
-            'branch_id', 'employment_type', 'employment_status', 'basic_salary',
+            'branch_id', 'employment_type', 'employment_status', 'basic_salary', 'annual_rent',
             'bank_name', 'bank_account_number', 'emergency_contact_name', 'emergency_contact_phone'
         ]));
 
@@ -350,6 +354,7 @@ class HrmController extends Controller
 
         $employees = Employee::where('company_id', $companyId)->where('employment_status', 'active')->get();
         $generated = 0;
+        $settings = Company::find($companyId)?->settings ?? [];
 
         foreach ($employees as $emp) {
             $existing = Payroll::where('company_id', $companyId)
@@ -365,16 +370,7 @@ class HrmController extends Controller
                 $transport = round($basic * 0.12, 2);
                 $gross = $basic + $housing + $transport;
 
-                // Deductions:
-                // Pension: 8% of (Basic + Housing + Transport)
-                $pensionEmp = round($gross * 0.08, 2);
-                $pensionEmployer = round($gross * 0.10, 2);
-                // NHF: 2.5% of basic salary
-                $nhf = round($basic * 0.025, 2);
-                // PAYE progressive tax approximation: ~15% effective on gross
-                $paye = round($gross * 0.15, 2);
-                $totalDeductions = $pensionEmp + $nhf + $paye;
-                $net = $gross - $totalDeductions;
+                $pay = NigerianPayroll::month((float) $basic, (float) $gross, (float) $emp->annual_rent, $settings);
 
                 $slipNumber = 'PAY-' . $year . '-' . strtoupper(substr($month, 0, 3)) . '-' . str_pad($emp->id, 3, '0', STR_PAD_LEFT);
 
@@ -390,12 +386,12 @@ class HrmController extends Controller
                     'other_allowances' => 0,
                     'bonuses' => 0,
                     'gross_salary' => $gross,
-                    'tax_paye' => $paye,
-                    'pension_employee' => $pensionEmp,
-                    'pension_employer' => $pensionEmployer,
-                    'nhf_deduction' => $nhf,
+                    'tax_paye' => $pay['tax_paye'],
+                    'pension_employee' => $pay['pension_employee'],
+                    'pension_employer' => $pay['pension_employer'],
+                    'nhf_deduction' => $pay['nhf_deduction'],
                     'other_deductions' => 0,
-                    'net_salary' => $net,
+                    'net_salary' => $pay['net_salary'],
                     'payment_status' => 'pending_approval',
                     'payment_method' => 'bank_transfer',
                 ]);

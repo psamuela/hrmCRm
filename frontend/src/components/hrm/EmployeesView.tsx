@@ -39,6 +39,7 @@ export const EmployeesView: React.FC = () => {
     employment_type: 'full-time',
     joining_date: new Date().toISOString().split('T')[0],
     basic_salary: '',
+    annual_rent: '',
     bank_name: 'Access Bank Plc',
     bank_account_number: '',
     tax_bvn_number: '',
@@ -71,7 +72,8 @@ export const EmployeesView: React.FC = () => {
     try {
       const res = await api.post('/hrm/employees', {
         ...formData,
-        basic_salary: parseFloat(formData.basic_salary) || 500000,
+        basic_salary: parseFloat(formData.basic_salary) || 0,
+        annual_rent: parseFloat(formData.annual_rent) || 0,
         department_id: parseInt(formData.department_id) || (departments[0]?.id || 1),
       });
       if (res.data.success) {
@@ -200,7 +202,7 @@ export const EmployeesView: React.FC = () => {
                   </div>
                   <div className="flex items-center gap-2">
                     <Phone className="w-3.5 h-3.5 text-slate-400" />
-                    <span>{emp.phone || '+234 800 000 0000'}</span>
+                    <span>{emp.phone || 'Not set'}</span>
                   </div>
                 </div>
               </div>
@@ -248,11 +250,11 @@ export const EmployeesView: React.FC = () => {
             <div className="bg-slate-50 p-4 rounded-xl border border-slate-200/80 space-y-2 text-xs">
               <div className="flex justify-between">
                 <span className="text-slate-500">Department:</span>
-                <span className="font-semibold text-slate-800">{selectedEmployee.department?.name || 'Engineering'}</span>
+                <span className="font-semibold text-slate-800">{selectedEmployee.department?.name || 'Not set'}</span>
               </div>
               <div className="flex justify-between">
                 <span className="text-slate-500">Branch Office:</span>
-                <span className="font-semibold text-slate-800">{selectedEmployee.branch?.name || 'Lagos Head Office'}</span>
+                <span className="font-semibold text-slate-800">{selectedEmployee.branch?.name || 'Not set'}</span>
               </div>
               <div className="flex justify-between">
                 <span className="text-slate-500">Joining Date:</span>
@@ -277,15 +279,15 @@ export const EmployeesView: React.FC = () => {
                 </div>
                 <div className="flex justify-between">
                   <span className="text-slate-600">Bank Name:</span>
-                  <span className="font-semibold text-slate-800">{selectedEmployee.bank_name || 'Access Bank Plc'}</span>
+                  <span className="font-semibold text-slate-800">{selectedEmployee.bank_name || 'Not set'}</span>
                 </div>
                 <div className="flex justify-between">
                   <span className="text-slate-600">NUBAN Account:</span>
-                  <span className="font-mono text-slate-800 font-semibold">{selectedEmployee.bank_account_number || '0123456789'}</span>
+                  <span className="font-mono text-slate-800 font-semibold">{selectedEmployee.bank_account_number || 'Not set'}</span>
                 </div>
                 <div className="flex justify-between">
                   <span className="text-slate-600">Tax / BVN Identifier:</span>
-                  <span className="font-mono text-slate-800">{selectedEmployee.tax_bvn_number || '22334455667'}</span>
+                  <span className="font-mono text-slate-800">{selectedEmployee.tax_bvn_number || 'Not set'}</span>
                 </div>
               </div>
             </div>
@@ -306,7 +308,7 @@ export const EmployeesView: React.FC = () => {
                 </div>
                 <div className="flex justify-between">
                   <span className="text-slate-500">Relationship:</span>
-                  <span className="font-semibold text-slate-800">{selectedEmployee.emergency_relationship || 'Spouse'}</span>
+                  <span className="font-semibold text-slate-800">{selectedEmployee.emergency_relationship || 'Not set'}</span>
                 </div>
               </div>
             </div>
@@ -436,6 +438,17 @@ export const EmployeesView: React.FC = () => {
                     onChange={(e) => setFormData({ ...formData, basic_salary: e.target.value })}
                     className="w-full p-2 bg-slate-50 border border-slate-200 rounded-lg focus:outline-none focus:border-blue-500"
                     placeholder="650000"
+                  />
+                </div>
+                <div>
+                  <label className="block text-slate-700 font-semibold mb-1">Rent Paid a Year (optional, lowers PAYE)</label>
+                  <input
+                    type="number"
+                    min="0"
+                    value={formData.annual_rent}
+                    onChange={(e) => setFormData({ ...formData, annual_rent: e.target.value })}
+                    className="w-full p-2 bg-slate-50 border border-slate-200 rounded-lg focus:outline-none focus:border-blue-500"
+                    placeholder="0"
                   />
                 </div>
                 <div>

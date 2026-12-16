@@ -77,7 +77,7 @@ export const OverviewDashboard: React.FC<{ onNavigate: (module: 'hrm' | 'crm', s
           <div>
             <div className="flex items-center gap-2 mb-1.5">
               <span className="text-[11px] font-semibold uppercase tracking-wider px-2 py-0.5 rounded bg-indigo-500/20 text-indigo-300 border border-indigo-500/30">
-                {company?.name || 'Innowise Africa Ltd'} · {company?.currency || 'NGN'}
+                {company?.name || ''} · {company?.currency || 'NGN'}
               </span>
               <span className="text-xs text-slate-400">
                 Lagos Head Office & Abuja Branch
@@ -121,14 +121,14 @@ export const OverviewDashboard: React.FC<{ onNavigate: (module: 'hrm' | 'crm', s
             </div>
           </div>
           <div className="mt-3 flex items-baseline gap-2">
-            <span className="text-2xl font-bold text-slate-800">{hrm.total_employees || 5}</span>
+            <span className="text-2xl font-bold text-slate-800">{hrm.total_employees || 0}</span>
             <span className="text-xs font-semibold text-emerald-600 bg-emerald-50 px-1.5 py-0.5 rounded">
-              {hrm.attendance_rate || 80}% Present
+              {hrm.attendance_rate || 0}% Present
             </span>
           </div>
           <div className="mt-2 text-xs text-slate-500 flex items-center justify-between">
-            <span>{hrm.present_today || 4} clocked in today</span>
-            <span>{hrm.on_leave_today || 1} on leave</span>
+            <span>{hrm.present_today || 0} clocked in today</span>
+            <span>{hrm.on_leave_today || 0} on leave</span>
           </div>
         </div>
 
@@ -141,11 +141,11 @@ export const OverviewDashboard: React.FC<{ onNavigate: (module: 'hrm' | 'crm', s
             </div>
           </div>
           <div className="mt-3 flex items-baseline gap-2">
-            <span className="text-2xl font-bold text-slate-800">{formatMoney(crm.pipeline_value || 40300000)}</span>
+            <span className="text-2xl font-bold text-slate-800">{formatMoney(crm.pipeline_value || 0)}</span>
           </div>
           <div className="mt-2 text-xs text-slate-500 flex items-center justify-between">
-            <span>{crm.new_leads || 3} active leads</span>
-            <span className="text-emerald-600 font-medium">{crm.total_customers || 3} corporate accounts</span>
+            <span>{crm.new_leads || 0} active leads</span>
+            <span className="text-emerald-600 font-medium">{crm.total_customers || 0} corporate accounts</span>
           </div>
         </div>
 
@@ -158,11 +158,11 @@ export const OverviewDashboard: React.FC<{ onNavigate: (module: 'hrm' | 'crm', s
             </div>
           </div>
           <div className="mt-3 flex items-baseline gap-2">
-            <span className="text-2xl font-bold text-slate-800">{formatMoney(crm.total_paid_revenue || 15050000)}</span>
+            <span className="text-2xl font-bold text-slate-800">{formatMoney(crm.total_paid_revenue || 0)}</span>
           </div>
           <div className="mt-2 text-xs text-slate-500 flex items-center justify-between">
             <span>Receivables:</span>
-            <span className="font-semibold text-amber-600">{formatMoney(crm.outstanding_invoices || 4300000)}</span>
+            <span className="font-semibold text-amber-600">{formatMoney(crm.outstanding_invoices || 0)}</span>
           </div>
         </div>
 
@@ -175,7 +175,7 @@ export const OverviewDashboard: React.FC<{ onNavigate: (module: 'hrm' | 'crm', s
             </div>
           </div>
           <div className="mt-3 flex items-baseline gap-2">
-            <span className="text-2xl font-bold text-slate-800">{formatMoney(hrm.monthly_payroll_expenditure || 3810000)}</span>
+            <span className="text-2xl font-bold text-slate-800">{formatMoney(hrm.monthly_payroll_expenditure || 0)}</span>
           </div>
           <div className="mt-2 text-xs text-slate-500 flex items-center justify-between">
             <span>PAYE & Pension:</span>
@@ -242,7 +242,7 @@ export const OverviewDashboard: React.FC<{ onNavigate: (module: 'hrm' | 'crm', s
             <div className="flex items-center justify-between mb-4">
               <div>
                 <h3 className="text-sm font-bold text-slate-800">Deal Pipeline by Stage</h3>
-                <p className="text-xs text-slate-400">Total pipeline: {formatMoney(crm.pipeline_value || 40300000)}</p>
+                <p className="text-xs text-slate-400">Total pipeline: {formatMoney(crm.pipeline_value || 0)}</p>
               </div>
             </div>
 
@@ -270,7 +270,7 @@ export const OverviewDashboard: React.FC<{ onNavigate: (module: 'hrm' | 'crm', s
 
           <div className="pt-3 border-t border-slate-100 flex items-center justify-between text-xs">
             <span className="text-slate-500">Won deals closed:</span>
-            <span className="font-bold text-emerald-600">{formatMoney(crm.won_deals_total || 15000000)}</span>
+            <span className="font-bold text-emerald-600">{formatMoney(crm.won_deals_total || 0)}</span>
           </div>
         </div>
       </div>

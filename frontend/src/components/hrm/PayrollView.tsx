@@ -138,25 +138,25 @@ export const PayrollView: React.FC = () => {
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
         <div className="bg-white p-5 rounded-xl border border-slate-200/80 shadow-xs">
           <span className="text-[11px] font-semibold text-slate-500 uppercase tracking-wider">Gross Payroll</span>
-          <p className="text-xl font-bold text-slate-900 mt-2">{formatMoney(summary?.total_gross || 3810000)}</p>
+          <p className="text-xl font-bold text-slate-900 mt-2">{formatMoney(summary?.total_gross || 0)}</p>
           <p className="text-[11px] text-slate-400 mt-1">Total before statutory deductions</p>
         </div>
 
         <div className="bg-white p-5 rounded-xl border border-slate-200/80 shadow-xs">
           <span className="text-[11px] font-semibold text-emerald-600 uppercase tracking-wider">Net Take-Home Pay</span>
-          <p className="text-xl font-bold text-emerald-700 mt-2">{formatMoney(summary?.total_net || 2886200)}</p>
+          <p className="text-xl font-bold text-emerald-700 mt-2">{formatMoney(summary?.total_net || 0)}</p>
           <p className="text-[11px] text-slate-400 mt-1">Direct NUBAN bank disbursements</p>
         </div>
 
         <div className="bg-white p-5 rounded-xl border border-slate-200/80 shadow-xs">
           <span className="text-[11px] font-semibold text-purple-600 uppercase tracking-wider">PAYE Tax Withheld</span>
-          <p className="text-xl font-bold text-purple-700 mt-2">{formatMoney(summary?.total_tax_paye || 559000)}</p>
+          <p className="text-xl font-bold text-purple-700 mt-2">{formatMoney(summary?.total_tax_paye || 0)}</p>
           <p className="text-[11px] text-slate-400 mt-1">Remittable to State Internal Revenue</p>
         </div>
 
         <div className="bg-white p-5 rounded-xl border border-slate-200/80 shadow-xs">
           <span className="text-[11px] font-semibold text-indigo-600 uppercase tracking-wider">Total Pension (18%)</span>
-          <p className="text-xl font-bold text-indigo-700 mt-2">{formatMoney(summary?.total_pension || 585000)}</p>
+          <p className="text-xl font-bold text-indigo-700 mt-2">{formatMoney(summary?.total_pension || 0)}</p>
           <p className="text-[11px] text-slate-400 mt-1">8% Employee + 10% Employer</p>
         </div>
       </div>
@@ -277,11 +277,11 @@ export const PayrollView: React.FC = () => {
                     H
                   </div>
                   <div>
-                    <h3 className="text-base font-bold text-slate-900">{company?.name || 'Innowise Africa Ltd'}</h3>
-                    <p className="text-[11px] text-slate-500">{company?.address || 'Victoria Island, Lagos, Nigeria'}</p>
+                    <h3 className="text-base font-bold text-slate-900">{company?.name || ''}</h3>
+                    <p className="text-[11px] text-slate-500">{company?.address || ''}</p>
                   </div>
                 </div>
-                <p className="text-xs font-mono text-slate-400 mt-2">TIN: {company?.tax_id || 'TIN-98745612-0001'}</p>
+                <p className="text-xs font-mono text-slate-400 mt-2">TIN: {company?.tax_id || 'Not set'}</p>
               </div>
 
               <div className="text-right">
